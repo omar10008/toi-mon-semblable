@@ -1,0 +1,16 @@
+TOI, MON SEMBLABLE — fichiers du site
+
+Fichiers :
+- index.html : structure des pages
+- style.css : couleurs et mise en page
+- game.js : missions, points, badges et quiz
+- intro.js : petit effet au chargement
+
+Pour tester :
+1. Ouvre ce dossier dans Visual Studio Code.
+2. Installe Live Server si ce n'est pas déjà fait.
+3. Clique droit sur index.html puis "Open with Live Server".
+
+Important :
+Les quatre fichiers doivent rester dans le même dossier.
+Le jeu sauvegarde la progression dans le navigateur avec localStorage.

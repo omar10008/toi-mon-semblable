@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#101126">
+  <title>Toi, mon semblable — Le jeu</title>
+  <meta name="claude:search" content="Un jeu éducatif en français sur le racisme, la différence, la tolérance et la solidarité. On choisit un avatar, on réagit à des situations dans quatre mondes, puis on gagne des badges et on passe un quiz.">
+  <link rel="stylesheet" href="style.css">
+  <style>:root{padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}</style>
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Accueil"><span class="brand-mark"></span><span>TOI, MON <b>SEMBLABLE</b></span></a>
+    <div class="top-actions">
+      <span class="save-indicator" id="saveStatus">● Progression sauvegardée</span>
+      <button class="icon-button" id="soundToggle" aria-label="Activer ou désactiver les effets sonores" title="Effets sonores">♪</button>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <section id="homeScreen" class="screen active">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          
+          <h1>On se ressemble plus qu’on ne croit.</h1>
+          <p class="hero-lead">Entre deux personnes, il y a parfois un fossé : une peur, une moquerie, une idée toute faite. Ici, chacun de tes choix peut aider à le franchir.</p>
+          <div class="hero-buttons">
+            <button class="btn btn-primary" id="startButton">Traverser le pont</button>
+            <button class="btn btn-ghost" id="howButton">Voir les règles</button>
+          </div>
+          </div>
+        <div class="hero-art"><svg viewBox="0 0 300 300" role="img" aria-label="Deux personnes différentes qui se serrent la main" stroke="#1d2440" stroke-width="4" stroke-linecap="round"><path fill="#c3b1ff" d="M25 300v-70q0-55 55-55t55 55v70z"/><path fill="#8fd8b8" d="M165 300v-80q0-55 55-55t55 55v80z"/><circle fill="#8a5232" cx="80" cy="120" r="48"/><circle fill="#f2c29c" cx="220" cy="110" r="48"/><path fill="#1d2440" d="M32 115q0-60 55-55t42 40q-50 5-60-18-10 25-37 33zM172 110q-5-62 58-58 45 8 38 62-15-35-40-40-20 28-56 36z"/><path fill="none" d="M68 120v2M102 120v2M208 112v2M242 112v2M72 140q14 14 28 0M208 134q14 14 28 0M115 235l35 15 35-15"/></svg></div>
+      </div>
+      <div class="home-bottom">
+        <p>Tu n’as pas besoin de me ressembler pour que je te respecte.</p>
+      </div>
+    </section>
+
+    <section id="profileScreen" class="screen">
+      <div class="section-heading"><h2>Et toi, qui es-tu ?</h2><p>Choisis ton prénom et ton personnage. Tu pourras commencer quand tu seras prêt.</p></div>
+      <div class="profile-panel panel">
+        <label class="field-label" for="playerName">Ton prénom ou pseudo</label>
+        <input id="playerName" maxlength="18" placeholder="Ex. Alex" autocomplete="nickname">
+        <div class="field-label">Choisis ton avatar</div>
+        <div class="avatar-grid" id="avatarGrid">
+          <button class="avatar-option selected" data-avatar="🧑🏽‍🚀">🧑🏽‍🚀</button>
+          <button class="avatar-option" data-avatar="👩🏻‍🎨">👩🏻‍🎨</button>
+          <button class="avatar-option" data-avatar="🧑🏿‍🎤">🧑🏿‍🎤</button>
+          <button class="avatar-option" data-avatar="👨🏼‍🔬">👨🏼‍🔬</button>
+          <button class="avatar-option" data-avatar="👩🏾‍💻">👩🏾‍💻</button>
+          <button class="avatar-option" data-avatar="🧑🏻‍🚀">🧑🏻‍🚀</button>
+        </div>
+        <button class="btn btn-primary full-width" id="profileContinue">C’est moi</button>
+      </div>
+    </section>
+
+    <section id="mapScreen" class="screen">
+      <div class="dashboard-heading">
+        <div><h2>Ton chemin</h2><p id="welcomePlayer">Prêt à faire la différence ?</p></div>
+        <div class="player-chip"><span id="smallAvatar">🧑🏽‍🚀</span><div><b id="smallName">Joueur</b><small>Ambassadeur en devenir</small></div></div>
+      </div>
+      <div class="progress-panel panel">
+        <div class="progress-top"><div><b>Ta progression</b><small id="progressText">0 / 4 mondes terminés</small></div><strong id="totalPoints">0 <small>PTS</small></strong></div>
+        <div class="progress-track"><div class="progress-fill" id="worldProgress"></div></div>
+      </div>
+      <div class="world-grid" id="worldGrid"></div>
+      <div class="bottom-note"><span></span> Chaque choix est une occasion d'apprendre. Il n'est jamais trop tard pour changer de regard.</div>
+      <div class="dashboard-actions"><button class="btn btn-ghost" id="badgesButton">Mes badges <span>✧</span></button><button class="text-button" id="resetButton">Réinitialiser la partie</button></div>
+    </section>
+
+    <section id="missionScreen" class="screen">
+      <div class="mission-nav"><button class="back-button" id="backToMap">← Carte</button><span id="missionCounter">MISSION 1 / 3</span><span class="mission-points" id="missionPoints">0 PTS</span></div>
+      <div class="mission-progress"><div id="missionProgressFill"></div></div>
+      <div class="mission-card panel">
+        <div class="mission-illustration" id="missionEmoji">🏫</div>
+        <div class="eyebrow" id="missionWorld">MONDE 01 · LE RACISME</div>
+        <h2 id="missionTitle">Une situation à découvrir</h2>
+        <p class="mission-story" id="missionStory"></p>
+        <div class="choice-label">QUE DÉCIDES-TU DE FAIRE ?</div>
+        <div id="choiceList" class="choice-list"></div>
+        <div id="feedbackBox" class="feedback-box hidden" aria-live="polite">
+          <div class="feedback-heading" id="feedbackHeading"></div>
+          <p id="feedbackText"></p>
+          <button class="btn btn-primary" id="nextMission">Continuer</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="worldCompleteScreen" class="screen centered-screen">
+      <div class="complete-symbol"></div><div class="eyebrow">MONDE TERMINÉ</div>
+      <h2 id="worldCompleteTitle">Bravo !</h2><p id="worldCompleteText"></p>
+      <div class="earned-badge panel" id="earnedBadge"></div>
+      <button class="btn btn-primary" id="returnMap">Retour à la carte →</button>
+    </section>
+
+    <section id="badgesScreen" class="screen">
+      <div class="section-heading"><h2>Les traces de tes choix</h2><p>Chaque badge célèbre une valeur que tu as mise en pratique.</p></div>
+      <div id="badgeGallery" class="badge-gallery"></div>
+      <button class="btn btn-ghost" id="badgesBack">← Retour à la carte</button>
+    </section>
+
+    <section id="quizScreen" class="screen">
+      <div class="mission-nav"><button class="back-button" id="quizBack">← Carte</button><span>ÉPREUVE FINALE</span><span class="mission-points" id="quizCounter">1 / 5</span></div>
+      <div class="mission-progress"><div id="quizProgressFill"></div></div>
+      <div class="mission-card panel">
+        <div class="eyebrow">LE DÉFI DES CONNAISSANCES</div><h2 id="quizQuestion"></h2>
+        <div id="quizChoices" class="choice-list"></div>
+        <div id="quizFeedback" class="feedback-box hidden" aria-live="polite"><div class="feedback-heading" id="quizFeedbackHeading"></div><p id="quizFeedbackText"></p><button class="btn btn-primary" id="quizNext">Continuer</button></div>
+      </div>
+    </section>
+
+    <section id="finalScreen" class="screen centered-screen">
+      <div class="complete-symbol">🏆</div>
+      <h2 id="finalTitle">Tu as fait la différence !</h2><p id="finalDescription"></p>
+      <div class="final-score panel"><span>TON SCORE FINAL</span><strong id="finalPoints">0</strong><small>POINTS DE TOLÉRANCE</small></div>
+      <div class="final-actions"><button class="btn btn-primary" id="playAgain">Revoir mon parcours</button><button class="btn btn-ghost" id="finalMap">Retour à la carte</button></div>
+      <p class="final-quote">« La haine divise. Le respect nous unit. »</p>
+    </section>
+  </main>
+  <footer class="site-footer">TOI, MON SEMBLABLE <span>·</span> Un jeu pour apprendre à vivre ensemble</footer>
+
+  <div class="modal-backdrop hidden" id="helpModal" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+    <div class="modal panel"><button class="modal-close" id="closeHelp" aria-label="Fermer">×</button><h2 id="helpTitle">Comment jouer ?</h2><ol><li>Crée ton profil et choisis un avatar.</li><li>Traverse les quatre mondes, l'un après l'autre.</li><li>Lis chaque situation et sélectionne une réaction.</li><li>Découvre le retour pédagogique après chaque décision.</li><li>Gagne des points et des badges, puis passe le quiz final.</li></ol><p class="modal-tip">Il ne s'agit pas de juger les personnes : le jeu invite à réfléchir aux conséquences de nos actes et à chercher des réponses respectueuses.</p><button class="btn btn-primary full-width" id="helpOkay">J'ai compris !</button></div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="game.js"></script>
+  <script src="intro.js"></script>
+  <script src="reaction.js"></script>
+</body>
+</html>
